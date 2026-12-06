@@ -1,11 +1,5 @@
 # IIoT Anomaly Monitor — Real-Time Fault Detection for an Industrial Pump
 
-[![tests](https://github.com/niventhan2003-max/Iiot-Anomaly-Monitor/actions/workflows/ci.yml/badge.svg)](https://github.com/niventhan2003-max/Iiot-Anomaly-Monitor/actions/workflows/ci.yml)
-![Python 3.9–3.12](https://img.shields.io/badge/python-3.9%E2%80%933.12-blue)
-![version](https://img.shields.io/badge/version-1.1.0-informational)
-
-M516 Business Project in Big Data & AI · Gisma University of Applied Sciences
-
 A streaming anomaly-detection system for an industrial IoT water-pump testbed. It learns
 what normal looks like from the first minutes of sensor data, then scores every new
 reading in real time, raises an alert when the pump starts behaving abnormally, and shows
@@ -13,7 +7,7 @@ reading in real time, raises an alert when the pump starts behaving abnormally, 
 
 | | |
 |---|---|
-| **Author** | _Full name · student ID_ |
+| **Author** | _Full name · NIVENTHAN DEVANAND (GH1045928) |
 | **Report** | _link to PDF_ (draft: [`docs/report/REPORT_DRAFT.md`](docs/report/REPORT_DRAFT.md)) |
 | **Video demo** | _link to video_ |
 | **Dataset** | Skoltech Anomaly Benchmark (SKAB) v0.9 — <https://github.com/waico/SKAB> (GPL-3.0) |
