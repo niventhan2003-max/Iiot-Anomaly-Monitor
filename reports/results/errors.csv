@@ -1,0 +1,74 @@
+run,fault,type,start,length,cause
+valve1/3,Valve closed at the pump inlet,FN,173,404,missed fault: sensors stayed within the normal band
+valve1/1,Valve closed at the pump inlet,FN,172,402,missed fault: sensors stayed within the normal band
+valve1/8,Valve closed at the pump inlet,FN,172,400,missed fault: sensors stayed within the normal band
+other/3,Fluid leak / fluid addition,FN,168,398,missed fault: sensors stayed within the normal band
+valve1/6,Valve closed at the pump inlet,FN,176,369,late detection: fault onset not yet visible in sensors
+other/13,Two-phase flow into the pump (cavitation),FN,95,265,missed fault: sensors stayed within the normal band
+valve2/0,Valve closed at the pump outlet,FN,162,261,late detection: fault onset not yet visible in sensors
+valve2/2,Valve closed at the pump outlet,FN,165,185,late detection: fault onset not yet visible in sensors
+other/11,Sudden increase of water in the circuit,FN,170,179,late detection: fault onset not yet visible in sensors
+valve1/10,Valve closed at the pump inlet,FN,173,176,late detection: fault onset not yet visible in sensors
+valve1/4,Valve closed at the pump inlet,FN,173,157,late detection: fault onset not yet visible in sensors
+other/8,Rotor imbalance (spike),FN,172,121,late detection: fault onset not yet visible in sensors
+valve1/0,Valve closed at the pump inlet,FN,173,92,late detection: fault onset not yet visible in sensors
+valve1/12,Valve closed at the pump inlet,FP,662,78,post-fault: system not back to calibration state
+valve1/9,Valve closed at the pump inlet,FP,671,77,post-fault: system not back to calibration state
+valve2/1,Valve closed at the pump outlet,FN,160,77,late detection: fault onset not yet visible in sensors
+valve1/5,Valve closed at the pump inlet,FN,177,74,late detection: fault onset not yet visible in sensors
+other/12,Tank drained until cavitation,FN,168,74,late detection: fault onset not yet visible in sensors
+other/4,Fluid leak / fluid addition,FN,396,68,late detection: fault onset not yet visible in sensors
+valve1/4,Valve closed at the pump inlet,FP,631,64,post-fault: system not back to calibration state
+valve2/2,Valve closed at the pump outlet,FP,55,64,pre-fault: drift within normal operation
+valve1/14,Valve closed at the pump inlet,FN,169,62,late detection: fault onset not yet visible in sensors
+valve1/7,Valve closed at the pump inlet,FN,178,62,late detection: fault onset not yet visible in sensors
+valve2/3,Valve closed at the pump outlet,FN,164,61,late detection: fault onset not yet visible in sensors
+valve1/11,Valve closed at the pump inlet,FN,172,59,late detection: fault onset not yet visible in sensors
+valve1/9,Valve closed at the pump inlet,FN,174,50,late detection: fault onset not yet visible in sensors
+other/10,Slow increase of water in the circuit,FN,170,49,late detection: fault onset not yet visible in sensors
+valve1/13,Valve closed at the pump inlet,FN,170,47,late detection: fault onset not yet visible in sensors
+valve1/5,Valve closed at the pump inlet,FP,713,41,post-fault: system not back to calibration state
+other/12,Tank drained until cavitation,FP,572,40,post-fault: system not back to calibration state
+other/11,Sudden increase of water in the circuit,FP,689,32,post-fault: system not back to calibration state
+other/9,Rotor imbalance (exponential),FP,623,30,post-fault: system not back to calibration state
+other/9,Rotor imbalance (exponential),FP,718,26,post-fault: system not back to calibration state
+valve1/4,Valve closed at the pump inlet,FP,556,22,post-fault: system not back to calibration state
+other/9,Rotor imbalance (exponential),FP,698,18,post-fault: system not back to calibration state
+other/14,Hot water supplied to the loop,FN,171,18,late detection: fault onset not yet visible in sensors
+valve1/6,Valve closed at the pump inlet,FP,736,18,post-fault: system not back to calibration state
+other/9,Rotor imbalance (exponential),FP,658,17,post-fault: system not back to calibration state
+other/6,Rotor imbalance (linear),FP,725,12,post-fault: system not back to calibration state
+valve1/6,Valve closed at the pump inlet,FP,676,10,post-fault: system not back to calibration state
+valve2/1,Valve closed at the pump outlet,FP,529,9,post-fault: system not back to calibration state
+valve1/6,Valve closed at the pump inlet,FP,626,9,post-fault: system not back to calibration state
+other/9,Rotor imbalance (exponential),FN,172,7,late detection: fault onset not yet visible in sensors
+valve1/6,Valve closed at the pump inlet,FP,690,7,post-fault: system not back to calibration state
+other/7,Rotor imbalance (step),FN,172,5,late detection: fault onset not yet visible in sensors
+other/9,Rotor imbalance (exponential),FP,692,5,post-fault: system not back to calibration state
+other/5,Rotor imbalance (sharp),FN,172,4,late detection: fault onset not yet visible in sensors
+other/11,Sudden increase of water in the circuit,FP,728,4,post-fault: system not back to calibration state
+valve1/5,Valve closed at the pump inlet,FP,597,4,post-fault: system not back to calibration state
+valve1/5,Valve closed at the pump inlet,FP,626,3,post-fault: system not back to calibration state
+other/6,Rotor imbalance (linear),FN,173,3,late detection: fault onset not yet visible in sensors
+valve2/0,Valve closed at the pump outlet,FP,689,3,post-fault: system not back to calibration state
+valve1/6,Valve closed at the pump inlet,FP,723,3,post-fault: system not back to calibration state
+valve1/0,Valve closed at the pump inlet,FP,688,2,post-fault: system not back to calibration state
+other/12,Tank drained until cavitation,FP,613,2,post-fault: system not back to calibration state
+valve1/6,Valve closed at the pump inlet,FP,614,2,post-fault: system not back to calibration state
+valve1/5,Valve closed at the pump inlet,FP,612,2,post-fault: system not back to calibration state
+valve1/4,Valve closed at the pump inlet,FP,620,2,post-fault: system not back to calibration state
+other/11,Sudden increase of water in the circuit,FP,758,2,post-fault: system not back to calibration state
+valve1/0,Valve closed at the pump inlet,FP,700,1,post-fault: system not back to calibration state
+valve1/5,Valve closed at the pump inlet,FP,619,1,post-fault: system not back to calibration state
+valve1/5,Valve closed at the pump inlet,FP,604,1,post-fault: system not back to calibration state
+valve1/9,Valve closed at the pump inlet,FP,119,1,pre-fault: drift within normal operation
+other/11,Sudden increase of water in the circuit,FP,725,1,post-fault: system not back to calibration state
+valve1/4,Valve closed at the pump inlet,FP,629,1,post-fault: system not back to calibration state
+valve1/0,Valve closed at the pump inlet,FP,691,1,post-fault: system not back to calibration state
+valve1/5,Valve closed at the pump inlet,FP,710,1,post-fault: system not back to calibration state
+valve1/6,Valve closed at the pump inlet,FP,612,1,post-fault: system not back to calibration state
+valve2/0,Valve closed at the pump outlet,FP,687,1,post-fault: system not back to calibration state
+valve1/6,Valve closed at the pump inlet,FP,732,1,post-fault: system not back to calibration state
+valve1/0,Valve closed at the pump inlet,FP,697,1,post-fault: system not back to calibration state
+valve1/9,Valve closed at the pump inlet,FP,124,1,pre-fault: drift within normal operation
+valve1/0,Valve closed at the pump inlet,FP,685,1,post-fault: system not back to calibration state

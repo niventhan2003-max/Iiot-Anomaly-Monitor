@@ -1,0 +1,5 @@
+test,result,readings_flagged,alert_agreement_with_clean_run
+5% of sensor values missing (random),ran to completion,376.0,0.992
+schema change: provider renames 'Pressure',stopped before scoring: reading at t=0 lacks sensors ['Pressure'],,
+out-of-range: Temperature 400 °C for 5 s,flagged and alerted,5.0,
+unseen fault types (TEST groups not in DEV),see results_by_group.csv,,

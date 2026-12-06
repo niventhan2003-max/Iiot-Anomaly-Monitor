@@ -1,0 +1,81 @@
+# Central configuration (Week 5: "nothing in the code is hard-coded").
+# Paths are relative to the project root. Read by src/iiot_ad/config.py.
+
+project:
+  name: iiot-anomaly-detection
+  random_state: 42
+
+data:
+  source_url: https://github.com/waico/SKAB          # dataset direct URL (GPL-3.0)
+  zip_url: https://github.com/waico/SKAB/archive/refs/heads/master.zip
+  raw_dir: data/raw              # read-only downloads
+  interim_dir: data/interim      # validation report
+  processed_dir: data/processed  # one validated table, all runs
+  sampling_hz: 1
+  sensors:
+    - Accelerometer1RMS
+    - Accelerometer2RMS
+    - Current
+    - Pressure
+    - Temperature
+    - Thermocouple
+    - Voltage
+    - Volume Flow RateRMS
+  label: anomaly
+  changepoint: changepoint
+  fault_groups: [valve1, valve2, other]
+
+split:
+  # Time-aware protocol: inside each run, train (calibrate) on the first
+  # calibration_rows seconds and test on everything after them. Across runs,
+  # DEV is used for tuning and TEST is never touched until the final run.
+  calibration_rows: 400
+  dev_groups: [valve1]
+  test_groups: [valve2, other]
+  contaminated_files: [other/2]   # fault starts inside the calibration window
+
+business:
+  # Agreed before tuning (Week 1 success metric).
+  max_false_alarm_rate: 0.20
+  # Rough cost assumptions for the Week 7 business case (EUR).
+  cost_false_alarm_episode: 150     # technician inspects a healthy pump (~1.5 h)
+  cost_missed_fault: 8000           # unplanned stop: repair + lost production
+  value_detected_fault: 6500        # cost avoided when a fault is caught early
+  pumps_monitored: 20
+  faults_per_pump_per_year: 2
+  operating_hours_per_month: 720
+  solution_cost_per_month: 400      # hosting, maintenance hours, retraining
+
+detectors:
+  sigma_naive: {sigma: 3.0}
+  sigma_tuned: {sigma: 6.0}
+  isolation_forest: {quantile: 0.99, alert_scale: 0.95, k: 5, n: 10, n_estimators: 200}
+  pca_t2q: {variance: 0.85, quantile: 0.995, alert_scale: 3.0, k: 5, n: 10}
+
+validation:
+  # Physically plausible ranges. Readings outside them stop the pipeline.
+  ranges:
+    Accelerometer1RMS: [0.0, 5.0]
+    Accelerometer2RMS: [0.0, 5.0]
+    Current: [0.0, 10.0]
+    Pressure: [-5.0, 10.0]
+    Temperature: [0.0, 150.0]
+    Thermocouple: [0.0, 150.0]
+    Voltage: [0.0, 400.0]
+    Volume Flow RateRMS: [0.0, 200.0]
+  min_rows_per_run: 500
+
+monitoring:
+  # Drift check: calibration window of a new run vs the reference run.
+  drift_reference: anomaly-free
+  drift_psi_threshold: 0.25        # PSI above this on any sensor -> recalibrate / review
+  max_latency_ms: 1000             # one reading per second
+
+tracking:
+  experiment_name: skab-anomaly-detection
+  tracking_uri: mlruns            # local folder; view with `mlflow ui`
+
+outputs:
+  figures_dir: reports/figures
+  results_dir: reports/results
+  models_dir: models

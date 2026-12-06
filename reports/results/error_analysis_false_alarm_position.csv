@@ -1,0 +1,9 @@
+detector,segment,normal_s,false_alarm_s,false_alarm_rate
+3-sigma rule,before fault,5769,1118,0.1937944184434044
+3-sigma rule,after fault,4969,3728,0.7502515596699537
+6-sigma rule,before fault,5769,417,0.07228289131565263
+6-sigma rule,after fault,4969,1297,0.26101831354397265
+Isolation Forest,before fault,5769,445,0.07713641879008494
+Isolation Forest,after fault,4969,2244,0.4515999195009056
+PCA T²+Q,before fault,5769,360,0.062402496099843996
+PCA T²+Q,after fault,4969,1590,0.31998390018112294

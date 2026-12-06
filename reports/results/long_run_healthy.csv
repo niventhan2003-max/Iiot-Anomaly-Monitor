@@ -1,0 +1,9 @@
+detector,strategy,alarm_share_healthy,alert_episodes,hours
+3-sigma rule,calibrate once (current design),0.9872293170460855,12,2.501388888888889
+3-sigma rule,recalibrate every 5 min (10 min lag),0.9584675180455302,73,2.501388888888889
+6-sigma rule,calibrate once (current design),0.9400333148250972,3,2.501388888888889
+6-sigma rule,recalibrate every 5 min (10 min lag),0.581787895613548,154,2.501388888888889
+Isolation Forest,calibrate once (current design),0.9807884508606329,13,2.501388888888889
+Isolation Forest,recalibrate every 5 min (10 min lag),0.6103275957801222,215,2.501388888888889
+PCA T²+Q,calibrate once (current design),0.9343697945585786,7,2.501388888888889
+PCA T²+Q,recalibrate every 5 min (10 min lag),0.5832315380344253,51,2.501388888888889

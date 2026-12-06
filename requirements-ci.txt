@@ -1,0 +1,7 @@
+# Minimal set for the GitHub Actions test job (no dashboard, no MLflow server).
+numpy==2.0.2
+pandas==2.3.3
+scikit-learn==1.6.1
+matplotlib==3.9.4
+pyyaml==6.0.2
+pytest==8.4.2

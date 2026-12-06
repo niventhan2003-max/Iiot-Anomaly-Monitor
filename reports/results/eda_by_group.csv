@@ -1,0 +1,5 @@
+group,files,rows,mean_anomaly_pct
+anomaly-free,1,9405,0.0
+other,14,14929,34.91428571428572
+valve1,16,18160,34.725
+valve2,4,4312,35.25
