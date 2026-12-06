@@ -156,7 +156,7 @@ table.t td.m { color: var(--muted); }
 
 /* evaluation strip */
 .evalrow { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: .7rem; margin-top: .6rem; }
-.evalrow div { padding: .7rem .9rem; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid var(--edge); }
+.evalrow > div { padding: .7rem .9rem; border-radius: 12px; background: rgba(255,255,255,.03); border: 1px solid var(--edge); }
 .evalrow .k { font-size: .76rem; color: var(--muted); }
 .evalrow .v { font-size: 1.3rem; font-weight: 700; color: var(--text); font-variant-numeric: tabular-nums; margin-top: .15rem; }
 
@@ -218,3 +218,7 @@ svg.loop { max-width: 640px; margin: .4rem auto 0; }
    through to the header buttons, but keep the sidebar toggle usable. */
 [data-testid="stHeader"] { pointer-events: none; background: transparent !important; }
 [data-testid="stHeader"] button, [data-testid="stHeader"] a { pointer-events: auto; }
+
+/* Sidebar wide enough for the speed buttons and sensor names. */
+[data-testid="stSidebar"] { min-width: 290px !important; max-width: 290px !important; width: 290px !important; }
+.st-key-side_controls [data-testid="stButtonGroup"] button p { overflow: visible; text-overflow: clip; white-space: nowrap; }

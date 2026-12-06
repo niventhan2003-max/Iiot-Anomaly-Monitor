@@ -3,6 +3,18 @@
 One entry per change to data, features, model or pipeline: what, why, effect on the metric.
 Versions are tagged in Git (`git tag v1.1.0`) so every reported number maps to one commit.
 
+## [1.1.1] – 2026-12-06
+**Dashboard fixes and current screenshots; model unchanged.**
+
+| What | Why | Effect on TEST metric |
+|---|---|---|
+| Each page has its own placeholder | Switching pages during a replay left the previous page's charts faded underneath | none |
+| Chart font stack with sans-serif fallbacks | Axis labels fell back to a serif font when the web font could not load | none |
+| Plant view highlights sensors only during an alert | Shares of a small, normal score coloured nodes as "main driver" | none |
+| Detector comparison scatter uses one axis range for all layers; labels separated | Points were squeezed into a corner and labels overlapped | none |
+| Evaluation tiles, sidebar width | Nested boxes; speed buttons and sensor names were cut off | none |
+| New screenshots in `reports/figures/` (5 pages) and README | Showed the old dashboard design | none |
+
 ## [1.1.0] – 2026-12-05
 **Pipeline and documentation release; model unchanged.**
 

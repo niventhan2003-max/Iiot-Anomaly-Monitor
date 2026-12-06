@@ -53,6 +53,7 @@ UNITS = {"Accelerometer1RMS": "g", "Accelerometer2RMS": "g", "Current": "A", "Pr
 SPEEDS = {"1×": 1, "10×": 10, "50×": 50, "200×": 200}
 INDIGO, VIOLET, AMBER, TEAL, CORAL, BLUE = "#7B7BFF", "#B18CFF", "#FFB547", "#3DDBB8", "#FF6B81", "#5AA9FF"
 TEXT, MUTED, FAINT = "#E9ECF5", "#8A93AD", "#5D6680"
+FONT = "Plus Jakarta Sans, -apple-system, Helvetica Neue, Helvetica, Arial, sans-serif"
 LINE_COLORS = [INDIGO, AMBER, TEAL, VIOLET]
 PAGES = {"live": ("Live monitor", ":material/monitor_heart:"),
          "plant": ("Plant view", ":material/schema:"),
@@ -227,10 +228,12 @@ def styled(chart):
     return (chart.properties(background="transparent")
             .configure_view(stroke=None)
             .configure_axis(labelColor=FAINT, titleColor=MUTED, gridColor="rgba(255,255,255,0.05)",
-                            domain=False, ticks=False, labelFont="Plus Jakarta Sans",
-                            titleFont="Plus Jakarta Sans", labelFontSize=10.5, titleFontSize=11,
+                            domain=False, ticks=False, labelFont=FONT,
+                            titleFont=FONT, labelFontSize=10.5, titleFontSize=11,
                             titleFontWeight=500, labelPadding=6)
-            .configure_legend(disable=True))
+            .configure_legend(disable=True)
+            .configure_text(font=FONT)
+            .configure_title(font=FONT))
 
 
 def card_head(title, sub="", right=""):
@@ -390,7 +393,7 @@ def render_live(S):
             draw(S["score"], styled(alt.layer(*layers, area, thr).properties(
                 height=95, title=alt.TitleParams("Anomaly score (dashed line = alert threshold)",
                                                  color=MUTED, fontSize=11, fontWeight=500,
-                                                 font="Plus Jakarta Sans", anchor="start", offset=8))))
+                                                 font=FONT, anchor="start", offset=8))))
         else:
             S["score"].empty()
 
@@ -410,8 +413,8 @@ def render_live(S):
         pct = 100 * in_alert / t_now
         centre = alt.Chart(pd.DataFrame({"a": [f"{pct:.0f}%"], "b": ["of replayed time in alert"]}))
         big = centre.mark_text(fontSize=30, fontWeight=700, color=TEXT, dy=-6,
-                               font="Plus Jakarta Sans").encode(text="a:N")
-        small = centre.mark_text(fontSize=11, color=MUTED, dy=18, font="Plus Jakarta Sans").encode(text="b:N")
+                               font=FONT).encode(text="a:N")
+        small = centre.mark_text(fontSize=11, color=MUTED, dy=18, font=FONT).encode(text="b:N")
         draw(S["donut"], styled(alt.layer(ring, big, small).properties(height=220)))
     else:
         H(S["donut"], '<div class="empty">Starts filling as soon as the replay runs.</div>')
@@ -495,8 +498,11 @@ def loop_svg(state, reading, shares):
     nodes = ""
     for s, (x, y, side) in LOOP_NODES.items():
         share = None if shares is None else float(shares.get(s, 0.0))
-        col = TEAL if share is None or share < .12 else AMBER if share < .35 else CORAL
-        halo = 10 + (0 if share is None else 26 * share)
+        # Colour and size only highlight sensors while an alert is active; outside
+        # alerts the shares split a small score and would mislead.
+        hot = share if state == "alert" else None
+        col = TEAL if hot is None or hot < .12 else AMBER if hot < .35 else CORAL
+        halo = 10 + (0 if hot is None else 26 * hot)
         val = None if reading is None else reading.get(s)
         vtxt = "–" if val is None else (f"{val:.3f}" if abs(val) < 1 else f"{val:.1f}")
         dx, dy, anchor = {"below": (0, 28, "middle"), "left": (-16, 0, "end"), "right": (16, 0, "start"),
@@ -600,22 +606,28 @@ def render_compare():
                 d = d.merge(ci, on="detector", how="left")
             d["name"] = d["detector"]
             # PCA T²+Q and the 6-sigma rule sit almost on top of each other: split their labels.
-            d["ly"] = d["f1"] + d["detector"].map({"PCA T²+Q": 0.03, "6-sigma rule": -0.03}).fillna(0)
+            d["ly"] = d["f1"] + d["detector"].map({"PCA T²+Q": 0.03, "6-sigma rule": -0.03,
+                                                    "Isolation Forest": -0.03, "3-sigma rule": 0.025}).fillna(0)
+            # One shared axis range for every layer (otherwise the error bars pull it to 0).
+            xs = alt.Scale(domain=[0, 1.05], nice=False)
+            ys = alt.Scale(domain=[0.4, 0.88], nice=False, zero=False)
             base = alt.Chart(d)
             band = alt.Chart(pd.DataFrame({"a": [0.0], "b": [MAX_FALSE_ALARM_RATE]})).mark_rect(
-                color=TEAL, opacity=.07).encode(x="a:Q", x2="b:Q")
+                color=TEAL, opacity=.07).encode(x=alt.X("a:Q", scale=xs), x2="b:Q")
             err = base.mark_rule(color="rgba(255,255,255,.25)").encode(
-                x="false_alarm_rate:Q", y="f1_ci_low:Q", y2="f1_ci_high:Q") if ci is not None else None
+                x=alt.X("false_alarm_rate:Q", scale=xs),
+                y=alt.Y("f1_ci_low:Q", scale=ys), y2="f1_ci_high:Q") if ci is not None else None
             pts = base.mark_circle(size=170, opacity=.95).encode(
-                x=alt.X("false_alarm_rate:Q", title="false alarm rate", scale=alt.Scale(domain=[0, 1.02]),
+                x=alt.X("false_alarm_rate:Q", title="false alarm rate", scale=xs,
                         axis=alt.Axis(format="%")),
-                y=alt.Y("f1:Q", title="F1", scale=alt.Scale(domain=[0.4, 0.85])),
+                y=alt.Y("f1:Q", title="F1", scale=ys),
                 color=alt.Color("name:N", scale=alt.Scale(
                     domain=list(d["name"]), range=["#5D6680", CORAL, AMBER, TEAL, INDIGO][:len(d)])),
                 tooltip=["detector:N", alt.Tooltip("f1:Q", format=".3f"),
                          alt.Tooltip("false_alarm_rate:Q", format=".1%"), "faults_detected:N"])
             labels = base.mark_text(dx=10, align="left", fontSize=11, color=TEXT,
-                                    font="Plus Jakarta Sans").encode(x="false_alarm_rate:Q", y="ly:Q",
+                                    font=FONT).encode(x=alt.X("false_alarm_rate:Q", scale=xs),
+                                                      y=alt.Y("ly:Q", scale=ys),
                                                                      text="name:N")
             layers = [band] + ([err] if err is not None else []) + [pts, labels]
             draw(st, styled(alt.layer(*layers).properties(height=300)))
@@ -691,13 +703,21 @@ def render_runs():
 
 
 # ---------------------------------------------------------------- main
-if page == "live":
-    S, render = layout_live(), render_live
-elif page == "plant":
-    S, render = layout_plant(), render_plant
-else:
-    S, render = None, None
-    (render_compare if page == "compare" else render_runs)()
+# Each page gets its own placeholder and the others are emptied. Switching pages
+# while a replay runs then removes the previous page; otherwise Streamlit keeps
+# its elements (faded) until the script ends, which never happens mid-replay.
+page_slots = {key: st.empty() for key in PAGES}
+for key, slot in page_slots.items():
+    if key != page:
+        slot.empty()
+with page_slots[page].container():
+    if page == "live":
+        S, render = layout_live(), render_live
+    elif page == "plant":
+        S, render = layout_plant(), render_plant
+    else:
+        S, render = None, None
+        (render_compare if page == "compare" else render_runs)()
 
 if render:
     render(S)

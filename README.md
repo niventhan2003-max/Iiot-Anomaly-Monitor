@@ -9,7 +9,8 @@ reading in real time, raises an alert when the pump starts behaving abnormally, 
 |---|---|
 | **FULL NAME**| NIVENTHAN DEVANAND (GH1045928) |
 | **Dataset** | Skoltech Anomaly Benchmark (SKAB) v0.9 — <https://github.com/waico/SKAB> (GPL-3.0) |
-![Dashboard during a live alert](reports/figures/dashboard_live_alert.png)
+
+![Live monitor during a fault: the alert fires at second 823 and the dashboard names motor temperature, fluid temperature and flow as the cause](reports/figures/dashboard_live_alert.png)
 
 ---
 
@@ -198,7 +199,21 @@ the true-fault shading are in the sidebar. The replay keeps running whichever pa
 | **Detector comparison** | TEST results: F1 against false alarms with bootstrap intervals and the 20% limit, F1 by fault family, all detectors in one table |
 | **Recordings** | Every SKAB recording with its simulated fault, DEV/TEST role, length and fault start |
 
-![Dashboard at the end of a run](reports/figures/dashboard_run_complete.png)
+**Plant view during the same fault**: motor temperature is the main driver (75% of the score).
+
+![Plant view: pump-loop schematic with each sensor at its position, motor temperature highlighted as the main driver](reports/figures/dashboard_plant_view.png)
+
+**Live monitor at the end of the run**: alert episodes, what drives the score, and the run evaluation against the true labels.
+
+![Live monitor after the run: three alert episodes, evaluation tiles and score drivers](reports/figures/dashboard_run_complete.png)
+
+**Detector comparison**: F1 against false alarms on the held-out runs, F1 by fault family, all detectors.
+
+![Detector comparison page: scatter of F1 against false alarm rate with the 20% band, F1 by fault family and the detector table](reports/figures/dashboard_detector_comparison.png)
+
+**Recordings**: every SKAB run with its fault, role and fault start.
+
+![Recordings page listing every SKAB recording](reports/figures/dashboard_recordings.png)
 
 ---
 
