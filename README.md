@@ -7,12 +7,8 @@ reading in real time, raises an alert when the pump starts behaving abnormally, 
 
 | | |
 |---|---|
-| **Author** | _Full name · NIVENTHAN DEVANAND (GH1045928) |
-| **Report** | _link to PDF_ (draft: [`docs/report/REPORT_DRAFT.md`](docs/report/REPORT_DRAFT.md)) |
-| **Video demo** | _link to video_ |
+| **FULL NAME**| NIVENTHAN DEVANAND (GH1045928) |
 | **Dataset** | Skoltech Anomaly Benchmark (SKAB) v0.9 — <https://github.com/waico/SKAB> (GPL-3.0) |
-| **Verdict** | Pilot in shadow mode; not yet ready to dispatch technicians ([executive summary](docs/EXECUTIVE_SUMMARY.md)) |
-
 ![Dashboard during a live alert](reports/figures/dashboard_live_alert.png)
 
 ---
