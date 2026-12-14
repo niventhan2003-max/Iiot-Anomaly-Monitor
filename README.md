@@ -310,10 +310,6 @@ the true-fault shading are in the sidebar. The replay keeps running whichever pa
 
 ---
 
-## Use of AI tools
-
-_State here, in line with the module's policy, which tools were used and for what
-(e.g. code assistance, debugging, drafting documentation)._
 
 ---
 
